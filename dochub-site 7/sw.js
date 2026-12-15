@@ -1,5 +1,5 @@
 // DocHub offline cache. Bump VERSION when you upload a new version of the site.
-const VERSION = 'dochub-v10';
+const VERSION = 'dochub-v11';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
   'lib/html2canvas.min.js', 'lib/jspdf.umd.min.js', 'lib/mammoth.browser.min.js', 'lib/pdf.min.js', 'lib/pdf.worker.min.js'];
 

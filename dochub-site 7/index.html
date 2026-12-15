@@ -539,7 +539,7 @@ page.addEventListener('click',async e=>{
   const r=await dialog({title:`Field “${old}”`,text:'Rename it everywhere it appears, or remove just this one.',input:old,buttons:[['rm','Remove this one'],['x','Cancel'],['ok','Rename all','pri']]});
   if(!r)return;
   if(r.v==='rm'){f.remove();changed()}
-  else if(r.v==='ok'&&r.value&&r.value!==old){const nn=r.value.slice(0,60);page.querySelectorAll('.fld').forEach(x=>{if(x.dataset.f===old){x.dataset.f=nn;x.textContent=nn}});if(cur.defaults[old]!=null){cur.defaults[nn]=cur.defaults[old];delete cur.defaults[old]}if(cur.highlight&&cur.highlight[old]){cur.highlight[nn]=true;delete cur.highlight[old]}changed()}
+  else if(r.v==='ok'&&r.value&&r.value!==old){const nn=r.value.slice(0,60);page.querySelectorAll('.fld').forEach(x=>{if(x.dataset.f===old){x.dataset.f=nn;x.textContent=nn}});if(cur.defaults[old]!=null){cur.defaults[nn]=cur.defaults[old];delete cur.defaults[old]}if(cur.highlight&&cur.highlight[old]){cur.highlight[nn]=true;delete cur.highlight[old]}const fv=fillVals();if(old in fv){fv[nn]=fv[old];delete fv[old];LS.set(fillKey(),fv)}changed()}
 });
 page.addEventListener('paste',e=>{if(mode!=='edit')return;const h=e.clipboardData.getData('text/html');if(h){e.preventDefault();document.execCommand('insertHTML',false,clean(h));changed()}});
 ['dragover','drop'].forEach(t=>$('#desk').addEventListener(t,e=>{if(mode!=='edit'||!e.dataTransfer||![...e.dataTransfer.types].includes('Files'))return;e.preventDefault();if(t==='drop')addDocs([...e.dataTransfer.files])}));
@@ -550,7 +550,7 @@ $('#side').addEventListener('input',e=>{
   if(t.dataset.cc!=null){const l=ccList();l[+t.dataset.cc]=t.value;cur.email=Object.assign(emailCfg(),{cc:l});changed(true);return}
   if(t.dataset.email){cur.email=Object.assign(emailCfg(),{[t.dataset.email]:t.value});changed(true);return}
   if(t.id==='sendWith'){LS.set('dochub.sendWith',t.value);return}
-  if(t.dataset.def!=null){const n=t.dataset.def;if(t.value)cur.defaults[n]=t.value;else delete cur.defaults[n];changed(true)}
+  if(t.dataset.def!=null){const n=t.dataset.def;if(t.value)cur.defaults[n]=t.value;else delete cur.defaults[n];const v=fillVals();if(n in v){delete v[n];LS.set(fillKey(),v)}changed(true)}
   if(t.dataset.val!=null){const v=fillVals();v[t.dataset.val]=t.value;LS.set(fillKey(),v);page.innerHTML=filledHtml(false);sizeO()}
 });
 $('#side').addEventListener('change',e=>{
